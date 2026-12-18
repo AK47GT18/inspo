@@ -31,7 +31,7 @@ const IMPACT_METRICS = [
   {
     target: 40,
     decimals: 0,
-    prefix: "$",
+    prefix: "MWK ",
     suffix: "M+",
     label: "ENERGY SAVINGS EVERY YEAR",
     desc: "Reduce unnecessary costs and increase savings with more efficient energy solutions.",
