@@ -1,18 +1,62 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ResourcesCatalog } from "./ResourcesCatalog";
 import { CtaSection } from "../components/CtaSection";
+import { CatalogCard } from "../components/CatalogUI";
 
 export const metadata: Metadata = {
   title: "Resources | Insights & Case Studies",
-  description:
-    "Insights and resources for today's industry leaders.",
+  description: "Insights and resources for today's industry leaders.",
 };
+
+const FEATURED_RESOURCES = [
+  {
+    type: "Case Study",
+    date: "December 1, 2026",
+    title:
+      "How GXC's Private 5G Network Delivered Full Coverage Across Salima & Lilongwe Estates",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/11/GXC-Motive-Kraemers-Nursery-Network-scaled.webp",
+  },
+  {
+    type: "Case Study",
+    date: "April 25, 2026",
+    title:
+      "Driving Automation-Grade Connectivity Across a 200,000-Square-Foot Facility",
+    image: "https://motiveone.com/wp-content/uploads/2026/08/case-study-bg.webp",
+  },
+  {
+    type: "Case Study",
+    date: "July 6, 2026",
+    title: "Powering Electric Tugs at Busy Maritime & Lake Terminals",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/07/Tiger-C-Electric-Harbor-Tug.webp",
+  },
+  {
+    type: "Case Study",
+    date: "November 12, 2024",
+    title: "Boosting Fleet Efficiency with Common-Use GSE Charging Systems",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/08/Motive_Brisbane-Airport-Outdoor-Charging-System.webp",
+  },
+  {
+    type: "Case Study",
+    date: "August 24, 2026",
+    title: "Commercial Energy Infrastructure Deployment",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/ss-step4.webp",
+  },
+  {
+    type: "Case Study",
+    date: "August 24, 2026",
+    title: "Constructing a Citywide Fiber Optic Network",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
+  },
+];
 
 export default function ResourcesPage() {
   return (
     <>
-      {/* 1. Hero + Featured Resource (b-hero_catalog bg-white) */}
+      {/* 1. Hero + 6 Featured Resources (b-hero_catalog bg-white) */}
       <section className="bg-surface text-ink-primary py-section border-b border-border-subtle">
         <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md max-w-4xl hero-enter">
@@ -28,40 +72,25 @@ export default function ResourcesPage() {
             <span className="font-label text-label-mono uppercase text-ink-muted">
               Featured Resources
             </span>
-            <Link
-              href="/contact"
-              className="group bg-surface-stone border border-border-subtle rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center hover:border-primary transition-colors duration-state-change"
-            >
-              <div className="lg:col-span-8 flex flex-col gap-gutter-sm">
-                <div className="flex items-center gap-gutter-md">
-                  <span className="font-label text-label-mono uppercase text-motive-orange">
-                    Case Study · featured
-                  </span>
-                  <span className="font-label text-label-mono uppercase text-ink-muted tabular-nums">
-                    December 1, 2026
-                  </span>
-                </div>
-                <h2 className="font-headline text-headline-md text-ink-primary text-balance">
-                  How GXC&apos;s Private 5G Network Delivered Full Coverage Across Salima &amp; Lilongwe Agro-Processing Estates
-                </h2>
-              </div>
-              <div className="lg:col-span-4 flex lg:justify-end">
-                <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase">
-                  <span>Explore Case Study</span>
-                  <span
-                    className="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-1"
-                    aria-hidden="true"
-                  >
-                    arrow_forward
-                  </span>
-                </span>
-              </div>
-            </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10">
+              {FEATURED_RESOURCES.map((item) => (
+                <CatalogCard
+                  key={item.title}
+                  featured
+                  href="/contact"
+                  image={item.image}
+                  alt={item.title}
+                  pillText={item.type}
+                  eyebrow={`featured ${item.date}`}
+                  title={item.title}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. All Resources */}
+      {/* 2. Explore all articles & resources */}
       <ResourcesCatalog />
 
       {/* 3. CTA (b-cta) */}

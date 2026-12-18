@@ -171,7 +171,11 @@ export function SiteHeader() {
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const lastScrollY = useRef(0);
 
-  const isLightHeader = openDropdown !== null;
+  const isDarkHeroRoute =
+    pathname === "/" ||
+    pathname === "/about-us" ||
+    pathname === "/contact";
+  const isLightHeader = !isDarkHeroRoute || openDropdown !== null;
 
   const openSearch = () => {
     setQuery("");
@@ -226,17 +230,17 @@ export function SiteHeader() {
       <header
         key={pathname}
         onMouseLeave={() => setOpenDropdown(null)}
-        className={`sticky top-0 z-50 border-b transition-all duration-surface-enter header-route-transition ${
+        className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-surface-enter header-route-transition ${
           isLightHeader
-            ? "bg-surface text-ink-primary border-border-subtle"
-            : "bg-surface-dark text-ink-inverse border-border-dark"
+            ? "bg-surface/95 text-ink-primary border-border-subtle"
+            : "bg-surface-dark/90 text-ink-inverse border-border-dark"
         } ${
           hiddenOnScroll && !mobileOpen && !openDropdown
             ? "-translate-y-full"
             : "translate-y-0"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-12 flex items-center justify-between gap-gutter-lg">
           {/* Brand Mark */}
           <Link
             href="/"
@@ -284,7 +288,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-gutter-md shrink-0">
             <Link
               href="/contact"
-              className={`hidden sm:inline-flex items-center justify-center h-9 px-gutter-md rounded-xs font-label text-label-sm uppercase transition-colors duration-state-change ${
+              className={`hidden sm:inline-flex items-center justify-center h-7 px-gutter-md rounded-xs font-label text-label-mono uppercase transition-colors duration-state-change ${
                 isLightHeader
                   ? "bg-primary text-on-primary hover:bg-surface-dark-elevated"
                   : "bg-surface text-ink-primary hover:bg-surface-stone"

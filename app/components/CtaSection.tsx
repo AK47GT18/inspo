@@ -19,12 +19,12 @@ export function CtaSection({
   href = "/contact",
 }: CtaSectionProps) {
   return (
-    <section className="relative bg-surface-dark text-ink-inverse min-h-[72vh] flex items-center justify-center py-section-lg lg:py-44 overflow-hidden">
+    <section className="relative bg-surface-dark text-ink-inverse min-h-[85vh] flex items-center justify-center py-section-lg lg:py-44 overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
       >
-        <MotiveMotionMark className="w-[820px] max-w-[94vw] h-auto" />
+        <MotiveMotionMark variant="dark" className="w-[92vw] lg:w-[81%] max-w-[1180px] h-auto" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-gutter-lg lg:px-page-margin flex flex-col items-center text-center gap-gutter-xl reveal-on-scroll">

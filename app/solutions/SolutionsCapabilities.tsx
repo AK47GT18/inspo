@@ -1,155 +1,94 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 
 const CAPABILITIES = [
   {
     num: "01",
     name: "Energy",
-    headline: "Powering more efficient processes.",
-    cta: "explore Energy solutions",
+    dotColor: "#ff6824",
     href: "/products-services#energy",
-    accent: "bg-motive-orange",
-    items: [
-      "Sustainable Solutions (Solar, BESS + EMS, EVSE Level 2 & 3)",
-      "Industrial Batteries & High-Frequency Fleet Chargers (ACT)",
-      "Automotive & Commercial Batteries + Route Services",
-      "Energy Credits & SmartRebates Capture",
-    ],
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/09/Motive-Energy-Sustainable-Solutions-BESS-Main.webp",
+    alt: "Battery Energy Storage System and commercial solar installation",
   },
   {
     num: "02",
     name: "Connectivity",
-    headline: "Connecting systems across your business.",
-    cta: "explore Connectivity solutions",
-    href: "/products-services#gxc",
-    accent: "bg-motive-blue",
-    items: [
-      "Private Wireless Networks (GXC Onyx Private 5G & LTE)",
-      "Managed IT Infrastructure & Cloud Productivity",
-      "Cybersecurity Tools & EDR/MDR Monitoring",
-      "24/7 U.S.-Based Network Operations Center (NOC)",
-    ],
+    dotColor: "#00a1ff",
+    href: "/products-services#cybersecurity-monitoring",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
+    alt: "Private wireless and enterprise network connectivity",
   },
   {
     num: "03",
     name: "Infrastructure",
-    headline: "Building the backbone of your operations.",
-    cta: "explore Infrastructure solutions",
-    href: "/products-services#services",
-    accent: "bg-primary",
-    items: [
-      "Pre-Construction Engineering & RF Site Surveys",
-      "Permitting, Utility Coordination & Load Modeling",
-      "Turnkey EPC Construction & Telecom Tower Builds",
-      "Multi-Site Field Commissioning & Preventive Maintenance",
-    ],
+    dotColor: "#bdf140",
+    href: "/products-services#epc",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/infra-thumb.webp",
+    alt: "Industrial infrastructure engineering and field execution",
   },
 ];
 
 export function SolutionsCapabilities() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = CAPABILITIES[activeIdx];
-
   return (
-    <div className="flex flex-col gap-gutter-xl pt-gutter-lg border-t border-border-subtle">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <div className="lg:col-span-4 flex flex-col gap-gutter-sm">
-          <span className="font-label text-label-mono uppercase text-ink-muted">
-            OUR CAPABILITIES
-          </span>
-          <p className="font-body text-body-md text-ink-muted text-pretty">
-            We are an EPC that works with you to design and deploy turnkey energy, connectivity, and infrastructure solutions that increase efficiency and maximize your ROI.
-          </p>
-        </div>
+    <div className="mt-auto border-t border-black/10 pt-4 lg:pt-5 flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-16 xl:gap-24 relative z-10">
+      <span className="font-label text-[11px] leading-none uppercase tracking-tight text-ink-primary shrink-0">
+        OUR CAPABILITIES
+      </span>
 
-        <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
-          {/* Interactive 3-Pillar Selector */}
-          <div
-            role="tablist"
-            aria-label="Motive solution capabilities"
-            className="grid grid-cols-3 border border-border-subtle rounded-sm divide-x divide-border-subtle bg-surface-card-light"
-          >
-            {CAPABILITIES.map((cap, idx) => {
-              const isSelected = idx === activeIdx;
-              return (
-                <button
-                  key={cap.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveIdx(idx)}
-                  className={`p-gutter-md text-left flex items-center justify-between gap-gutter-sm transition-colors duration-state-change cursor-pointer ${
-                    isSelected
-                      ? "bg-primary text-on-primary"
-                      : "text-ink-primary hover:bg-surface-stone"
-                  }`}
-                >
-                  <span className="flex items-center gap-gutter-xs">
-                    <span className="font-label text-label-mono tabular-nums">
-                      {cap.num}
-                    </span>
-                    <span className="font-headline text-title-md">
-                      {cap.name}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+      <p className="font-headline text-[17px] leading-[22px] text-ink-primary lg:max-w-[260px] text-pretty">
+        We are an EPC that works with you to design and deploy turnkey energy,
+        connectivity, and infrastructure solutions that increase efficiency and
+        maximize your ROI.
+      </p>
 
-          {/* Active Capability Panel */}
-          <div
-            key={current.num}
-            role="tabpanel"
-            className="bg-surface-card-light border border-border-subtle rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg hero-enter"
-          >
-            <div className="flex items-center justify-between border-b border-border-subtle pb-gutter-md">
-              <span className="font-label text-label-mono tabular-nums text-ink-muted">
-                {current.num} /03
+      <ul className="lg:ml-auto flex flex-col lg:flex-row gap-3 lg:gap-2.5 w-full lg:w-auto">
+        {CAPABILITIES.map((cap) => (
+          <li key={cap.num} className="lg:w-[202px] flex flex-col gap-3">
+            <Link
+              href={cap.href}
+              className="group flex items-center border-t border-black/10 lg:border-t-0 py-3 lg:py-0"
+            >
+              <span className="font-label text-[11px] leading-none text-ink-primary/40 mr-2 tabular-nums">
+                {cap.num}
               </span>
-              <span className={`w-3 h-3 rounded-full ${current.accent}`} aria-hidden="true" />
-            </div>
-
-            <h2 className="font-headline text-headline-md text-ink-primary text-balance">
-              {current.headline}
-            </h2>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              {current.items.map((item) => (
-                <li
-                  key={item}
-                  className="bg-surface border border-border-subtle rounded-xs p-gutter-md font-body text-body-sm text-ink-primary flex items-start gap-gutter-sm"
-                >
-                  <span
-                    className="material-symbols-outlined text-[18px] text-motive-orange shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  >
-                    check_circle
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div>
-              <Link
-                href={current.href}
-                className="group inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-surface-dark-elevated transition-colors duration-state-change"
+              <span
+                className="w-[5px] h-[5px] rounded-full mr-1.5 shrink-0"
+                style={{ backgroundColor: cap.dotColor }}
+                aria-hidden="true"
+              />
+              <span className="font-label text-[11px] leading-none uppercase tracking-tight text-ink-primary group-hover:opacity-70 transition-opacity">
+                {cap.name}
+              </span>
+              <svg
+                aria-hidden="true"
+                className="ml-auto w-2 h-2 lg:hidden"
+                viewBox="0 0 8 8"
+                fill="none"
               >
-                <span>{current.cta}</span>
-                <span
-                  className="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                >
-                  north_east
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+                <path
+                  d="M0.455383 7.45782L7.26886 0.644347M1.80072 0.644348L7.26886 0.644347L7.26886 6.11249"
+                  stroke="currentColor"
+                  strokeWidth="1.28885"
+                />
+              </svg>
+            </Link>
+
+            <Link
+              href={cap.href}
+              className="hidden lg:block rounded-[12px] overflow-hidden aspect-[16/9] group bg-surface-stone"
+            >
+              <img
+                src={cap.image}
+                alt={cap.alt}
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

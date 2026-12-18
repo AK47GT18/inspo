@@ -1,7 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import {
+  CatalogCard,
+  CatalogFilterSidebar,
+  NEED_GROUPS,
+  type NeedGroup,
+} from "../components/CatalogUI";
 
 type TypeFilter = "all" | "Product" | "Service";
 type NeedFilter = "all" | "Energy" | "Connectivity" | "Infrastructure";
@@ -204,17 +209,76 @@ const ITEMS: CatalogItem[] = [
   },
 ];
 
+const PRODUCT_INDUSTRIES = [
+  "Agriculture",
+  "Airports",
+  "Distribution Centers",
+  "Ports",
+];
+
 export function ProductCatalog() {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
-  const [needFilter, setNeedFilter] = useState<NeedFilter>("all");
-  const [industryFilter, setIndustryFilter] = useState<IndustryFilter>("all");
+  const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
+  const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+
+  const toggleNeed = (need: string) => {
+    setSelectedNeeds((prev) =>
+      prev.includes(need) ? prev.filter((n) => n !== need) : [...prev, need]
+    );
+  };
+
+  const toggleNeedGroup = (group: NeedGroup) => {
+    const isParentSelected = selectedNeeds.includes(group.parent);
+    const allChildrenSelected = group.children.every((c) =>
+      selectedNeeds.includes(c)
+    );
+    if (isParentSelected || allChildrenSelected) {
+      setSelectedNeeds((prev) =>
+        prev.filter((n) => n !== group.parent && !group.children.includes(n))
+      );
+    } else {
+      setSelectedNeeds((prev) => [
+        ...prev.filter((n) => !group.children.includes(n)),
+        group.parent,
+      ]);
+    }
+  };
+
+  const toggleIndustry = (industry: string) => {
+    setSelectedIndustries((prev) =>
+      prev.includes(industry)
+        ? prev.filter((i) => i !== industry)
+        : [...prev, industry]
+    );
+  };
+
+  const clearAll = () => {
+    setTypeFilter("all");
+    setSelectedNeeds([]);
+    setSelectedIndustries([]);
+  };
+
+  const hasActiveFilters =
+    typeFilter !== "all" ||
+    selectedNeeds.length > 0 ||
+    selectedIndustries.length > 0;
 
   const filtered = ITEMS.filter((item) => {
     const matchType = typeFilter === "all" || item.type === typeFilter;
-    const matchNeed = needFilter === "all" || item.need === needFilter;
+    const subNeed = item.eyebrow.split(" · ")[1] ?? "";
+    const matchNeed =
+      selectedNeeds.length === 0 ||
+      selectedNeeds.includes(item.need) ||
+      selectedNeeds.includes(subNeed) ||
+      NEED_GROUPS.some(
+        (g) => selectedNeeds.includes(g.parent) && g.parent === item.need
+      );
     const matchIndustry =
-      industryFilter === "all" || item.industries.includes(industryFilter);
+      selectedIndustries.length === 0 ||
+      selectedIndustries.some((ind) =>
+        item.industries.includes(ind as Exclude<IndustryFilter, "all">)
+      );
     return matchType && matchNeed && matchIndustry;
   });
 
@@ -228,12 +292,33 @@ export function ProductCatalog() {
   return (
     <section id="energy" className="bg-surface text-ink-primary py-section border-b border-border-subtle">
       <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
-        <div className="flex flex-col gap-gutter-md border-b border-border-subtle pb-gutter-lg">
-          <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-            <h2 className="font-headline text-headline-md text-ink-primary">
-              Browse products &amp; services
-            </h2>
-            <div className="flex flex-wrap items-center gap-gutter-md">
+        <h2 className="font-display text-headline-lg-mobile lg:text-headline-lg text-ink-primary">
+          Browse products &amp; services
+        </h2>
+
+        {/* Left Sidebar (280px) + Right Catalog Grid */}
+        <div className="border-t border-border-subtle grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-gutter-xl lg:gap-10 items-start">
+          <CatalogFilterSidebar
+            tabs={[
+              { value: "all", label: "All" },
+              { value: "Product", label: "Products" },
+              { value: "Service", label: "Services" },
+            ]}
+            activeTab={typeFilter}
+            onTabChange={setTypeFilter}
+            selectedNeeds={selectedNeeds}
+            onToggleNeed={toggleNeed}
+            onToggleNeedGroup={toggleNeedGroup}
+            industries={PRODUCT_INDUSTRIES}
+            selectedIndustries={selectedIndustries}
+            onToggleIndustry={toggleIndustry}
+            onClearAll={clearAll}
+            hasActiveFilters={hasActiveFilters}
+          />
+
+          {/* Right Catalog Grid */}
+          <div className="flex flex-col gap-gutter-lg lg:border-l lg:border-border-subtle lg:pl-8 pt-6 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
               <span className="font-label text-label-mono uppercase text-ink-muted tabular-nums">
                 showing {sorted.length} products &amp; services
               </span>
@@ -249,94 +334,38 @@ export function ProductCatalog() {
                 <option value="za">sort by: Z-A</option>
               </select>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            {/* All / Products / Services */}
-            <div className="flex flex-wrap items-center gap-gutter-xs">
-              {(["all", "Product", "Service"] as TypeFilter[]).map((t) => (
+            {sorted.length === 0 ? (
+              <div className="p-gutter-xl border border-border-subtle rounded-sm bg-surface-card-light text-center flex flex-col items-center gap-gutter-md">
+                <p className="font-body text-body-md text-ink-muted">
+                  No products or services match the selected filters.
+                </p>
                 <button
-                  key={t}
                   type="button"
-                  aria-pressed={typeFilter === t}
-                  onClick={() => setTypeFilter(t)}
-                  className={`px-gutter-md py-gutter-xs rounded-xs font-label text-label-sm uppercase transition-colors duration-state-change cursor-pointer ${
-                    typeFilter === t
-                      ? "bg-primary text-on-primary"
-                      : "bg-surface-pill-light text-ink-primary border border-border-subtle hover:bg-surface-stone"
-                  }`}
+                  onClick={clearAll}
+                  className="px-gutter-md py-gutter-xs rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase cursor-pointer"
                 >
-                  {t === "all" ? "All" : `${t}s`}
+                  Reset Filters
                 </button>
-              ))}
-            </div>
-
-            {/* Filter by needs */}
-            <select
-              aria-label="Filter by needs"
-              value={needFilter}
-              onChange={(e) => setNeedFilter(e.target.value as NeedFilter)}
-              className="h-9 px-gutter-md rounded-xs border border-border-subtle bg-surface text-body-sm text-ink-primary"
-            >
-              <option value="all">Filter by needs: All</option>
-              <option value="Energy">Energy</option>
-              <option value="Connectivity">Connectivity</option>
-              <option value="Infrastructure">Infrastructure</option>
-            </select>
-
-            {/* Filter by industry */}
-            <select
-              aria-label="Filter by industry"
-              value={industryFilter}
-              onChange={(e) => setIndustryFilter(e.target.value as IndustryFilter)}
-              className="h-9 px-gutter-md rounded-xs border border-border-subtle bg-surface text-body-sm text-ink-primary"
-            >
-              <option value="all">Filter by industry: All</option>
-              <option value="Agriculture">Agriculture</option>
-              <option value="Airports">Airports</option>
-              <option value="Distribution Centers">Distribution Centers</option>
-              <option value="Ports">Ports</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-          {sorted.map((item) => (
-            <Link
-              key={item.id}
-              id={item.id}
-              href="/contact"
-              className="group bg-surface border border-border-subtle rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change hero-enter"
-            >
-              <div>
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={item.image}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-12 items-start">
+                {sorted.map((item) => (
+                  <CatalogCard
+                    key={item.id}
+                    id={item.id}
+                    href="/contact"
+                    image={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
+                    pillText={item.eyebrow.replace(" · ", " > ")}
+                    pillDotColor={item.dotColor}
+                    eyebrow={item.type}
+                    title={item.title}
                   />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2 py-1 rounded-xs bg-surface text-ink-primary font-label text-label-mono uppercase">
-                    <span className={`w-2 h-2 rounded-full ${item.dotColor}`} aria-hidden="true" />
-                    {item.type}
-                  </span>
-                </div>
-                <div className="p-gutter-md flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-mono uppercase text-ink-muted">
-                    {item.eyebrow}
-                  </span>
-                  <h3 className="font-headline text-title-lg text-ink-primary">
-                    {item.title}
-                  </h3>
-                </div>
+                ))}
               </div>
-              <div className="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between font-label text-label-mono uppercase text-ink-muted group-hover:text-ink-primary transition-colors duration-state-change">
-                <span>explore {item.title}</span>
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  north_east
-                </span>
-              </div>
-            </Link>
-          ))}
+            )}
+          </div>
         </div>
       </div>
     </section>

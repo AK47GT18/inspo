@@ -2,29 +2,92 @@
 
 import { useState } from "react";
 
+type FieldKey = "name" | "email" | "company" | "message";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateField(field: FieldKey, value: string): string {
+  const trimmed = value.trim();
+  switch (field) {
+    case "name":
+      return trimmed ? "" : "Full name is required.";
+    case "email":
+      if (!trimmed) return "Company email is required.";
+      return EMAIL_RE.test(trimmed) ? "" : "Enter a valid email address.";
+    case "company":
+      return trimmed ? "" : "Company name is required.";
+    case "message":
+      return trimmed.length >= 10
+        ? ""
+        : trimmed.length === 0
+        ? "Message is required."
+        : "Please provide at least 10 characters.";
+  }
+}
+
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [solution, setSolution] = useState("Energy & Microgrids");
   const [message, setMessage] = useState("");
-  const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [shakeKey, setShakeKey] = useState(0);
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
+  const [shaking, setShaking] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const triggerShake = (fields: FieldKey[]) => {
+    const off: Partial<Record<FieldKey, boolean>> = {};
+    setShaking(off);
+    requestAnimationFrame(() => {
+      const next: Partial<Record<FieldKey, boolean>> = {};
+      for (const f of fields) next[f] = true;
+      setShaking(next);
+    });
+    window.setTimeout(() => {
+      setShaking({});
+    }, 450);
+  };
+
+  const handleBlur = (field: FieldKey, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const err = validateField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: err }));
+    if (err) {
+      triggerShake([field]);
+    }
+  };
+
+  const handleChange = (
+    field: FieldKey,
+    value: string,
+    setter: (v: string) => void
+  ) => {
+    setter(value);
+    if (touched[field] || errors[field]) {
+      const err = validateField(field, value);
+      setErrors((prev) => ({ ...prev, [field]: err }));
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const nextErrors: Record<string, boolean> = {};
-    if (!name.trim()) nextErrors.name = true;
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = true;
-    }
-    if (!company.trim()) nextErrors.company = true;
-    if (!message.trim()) nextErrors.message = true;
+    const values: Record<FieldKey, string> = { name, email, company, message };
+    const nextErrors: Partial<Record<FieldKey, string>> = {};
+    const invalidFields: FieldKey[] = [];
 
-    if (Object.keys(nextErrors).length > 0) {
+    (Object.keys(values) as FieldKey[]).forEach((field) => {
+      const err = validateField(field, values[field]);
+      if (err) {
+        nextErrors[field] = err;
+        invalidFields.push(field);
+      }
+    });
+
+    if (invalidFields.length > 0) {
+      setTouched({ name: true, email: true, company: true, message: true });
       setErrors(nextErrors);
-      setShakeKey((k) => k + 1);
+      triggerShake(invalidFields);
       return;
     }
 
@@ -60,6 +123,8 @@ export function ContactForm() {
               setEmail("");
               setCompany("");
               setMessage("");
+              setErrors({});
+              setTouched({});
             }}
             className="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-surface-dark-elevated transition-colors duration-state-change cursor-pointer"
           >
@@ -70,28 +135,27 @@ export function ContactForm() {
     );
   }
 
+  const hasAnyError = Object.values(errors).some(Boolean);
+
   return (
     <form
-      key={shakeKey}
       noValidate
       onSubmit={handleSubmit}
-      className={`bg-surface text-ink-primary border border-border-subtle rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md ${
-        shakeKey > 0 ? "motive-shake" : ""
-      }`}
+      className="bg-surface text-ink-primary border border-border-subtle rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md"
     >
       <div className="flex items-center justify-between border-b border-border-subtle pb-gutter-sm">
         <span className="font-label text-label-mono uppercase text-ink-muted">
           All fields are required.
         </span>
-        {Object.keys(errors).length > 0 && (
+        {hasAnyError && (
           <span role="alert" className="font-label text-label-mono uppercase text-motive-orange">
-            Please complete highlighted fields
+            Please fix highlighted fields
           </span>
         )}
       </div>
 
       {/* 1. Full Name */}
-      <div className="flex flex-col gap-gutter-xs">
+      <div className={`flex flex-col gap-gutter-xs ${shaking.name ? "motive-shake" : ""}`}>
         <label htmlFor="contact-name" className="font-label text-label-mono uppercase text-ink-muted">
           Full Name
         </label>
@@ -100,22 +164,27 @@ export function ContactForm() {
           name="name"
           type="text"
           value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            setErrors((prev) => ({ ...prev, name: false }));
-          }}
-          placeholder="Alex Morgan"
-          className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none ${
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "contact-name-error" : undefined}
+          onBlur={() => handleBlur("name", name)}
+          onChange={(e) => handleChange("name", e.target.value, setName)}
+          placeholder="Chisomo Banda"
+          className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none transition-colors ${
             errors.name
               ? "border-motive-orange"
               : "border-border-subtle focus:border-primary"
           }`}
         />
+        {errors.name && (
+          <p id="contact-name-error" role="alert" className="font-label text-[11px] text-motive-orange">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       {/* 2. Company Email & 3. Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-        <div className="flex flex-col gap-gutter-xs">
+        <div className={`flex flex-col gap-gutter-xs ${shaking.email ? "motive-shake" : ""}`}>
           <label htmlFor="contact-email" className="font-label text-label-mono uppercase text-ink-muted">
             Company Email
           </label>
@@ -124,20 +193,25 @@ export function ContactForm() {
             name="email"
             type="email"
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setErrors((prev) => ({ ...prev, email: false }));
-            }}
-            placeholder="alex@company.com"
-            className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none ${
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
+            onBlur={() => handleBlur("email", email)}
+            onChange={(e) => handleChange("email", e.target.value, setEmail)}
+            placeholder="chisomo@company.mw"
+            className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none transition-colors ${
               errors.email
                 ? "border-motive-orange"
                 : "border-border-subtle focus:border-primary"
             }`}
           />
+          {errors.email && (
+            <p id="contact-email-error" role="alert" className="font-label text-[11px] text-motive-orange">
+              {errors.email}
+            </p>
+          )}
         </div>
 
-        <div className="flex flex-col gap-gutter-xs">
+        <div className={`flex flex-col gap-gutter-xs ${shaking.company ? "motive-shake" : ""}`}>
           <label htmlFor="contact-company" className="font-label text-label-mono uppercase text-ink-muted">
             Company
           </label>
@@ -146,17 +220,22 @@ export function ContactForm() {
             name="company"
             type="text"
             value={company}
-            onChange={(e) => {
-              setCompany(e.target.value);
-              setErrors((prev) => ({ ...prev, company: false }));
-            }}
+            aria-invalid={Boolean(errors.company)}
+            aria-describedby={errors.company ? "contact-company-error" : undefined}
+            onBlur={() => handleBlur("company", company)}
+            onChange={(e) => handleChange("company", e.target.value, setCompany)}
             placeholder="Organization name"
-            className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none ${
+            className={`h-11 px-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none transition-colors ${
               errors.company
                 ? "border-motive-orange"
                 : "border-border-subtle focus:border-primary"
             }`}
           />
+          {errors.company && (
+            <p id="contact-company-error" role="alert" className="font-label text-[11px] text-motive-orange">
+              {errors.company}
+            </p>
+          )}
         </div>
       </div>
 
@@ -180,7 +259,7 @@ export function ContactForm() {
       </div>
 
       {/* 5. Message */}
-      <div className="flex flex-col gap-gutter-xs">
+      <div className={`flex flex-col gap-gutter-xs ${shaking.message ? "motive-shake" : ""}`}>
         <label htmlFor="contact-message" className="font-label text-label-mono uppercase text-ink-muted">
           Message
         </label>
@@ -189,17 +268,22 @@ export function ContactForm() {
           name="message"
           rows={4}
           value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-            setErrors((prev) => ({ ...prev, message: false }));
-          }}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          onBlur={() => handleBlur("message", message)}
+          onChange={(e) => handleChange("message", e.target.value, setMessage)}
           placeholder="Tell us about your facility, fleet, or connectivity goals..."
-          className={`p-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none ${
+          className={`p-gutter-md rounded-xs border bg-surface text-body-md text-ink-primary placeholder:text-ink-muted/60 focus:outline-none transition-colors ${
             errors.message
               ? "border-motive-orange"
               : "border-border-subtle focus:border-primary"
           }`}
         />
+        {errors.message && (
+          <p id="contact-message-error" role="alert" className="font-label text-[11px] text-motive-orange">
+            {errors.message}
+          </p>
+        )}
       </div>
 
       <div className="flex justify-end pt-gutter-xs">

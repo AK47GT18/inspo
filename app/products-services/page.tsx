@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ProductCatalog } from "./ProductCatalog";
 import { CtaSection } from "../components/CtaSection";
+import { CatalogCard } from "../components/CatalogUI";
 
 export const metadata: Metadata = {
   title: "Industrial Products & Services | Motive",
@@ -54,42 +54,23 @@ export default function ProductsServicesPage() {
             <span className="font-label text-label-mono uppercase text-ink-muted">
               Featured
             </span>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-10">
               {FEATURED.map((item) => (
-                <Link
+                <CatalogCard
                   key={item.title}
+                  featured
                   href={item.href}
-                  className="group relative overflow-hidden rounded-sm border border-border-subtle min-h-72 p-gutter-lg flex flex-col justify-between gap-gutter-xl"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-surface-dark/90 via-surface-dark/45 to-surface-dark/55"
-                  />
-                  <div className="relative z-10 flex items-center justify-between gap-gutter-sm">
-                    <span className="font-label text-label-mono uppercase text-ink-inverse/80">
-                      {item.eyebrow}
-                    </span>
-                    <span className="font-label text-label-mono uppercase text-motive-orange">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="relative z-10 flex items-center justify-between gap-gutter-sm">
-                    <h2 className="font-headline text-title-lg text-ink-inverse">
-                      {item.title}
-                    </h2>
-                    <span
-                      className="material-symbols-outlined text-[18px] text-ink-inverse transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    >
-                      north_east
-                    </span>
-                  </div>
-                </Link>
+                  image={item.image}
+                  alt={item.title}
+                  pillText={item.eyebrow.replace(" · ", " > ")}
+                  pillDotColor={
+                    item.eyebrow.startsWith("Energy")
+                      ? "bg-motive-orange"
+                      : "bg-motive-blue"
+                  }
+                  eyebrow={item.tag}
+                  title={item.title}
+                />
               ))}
             </div>
           </div>

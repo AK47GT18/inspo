@@ -158,46 +158,68 @@ export function LocationsDirectory() {
 
   return (
     <section className="bg-surface text-ink-primary py-section border-b border-border-subtle">
-      <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
-        {/* Filters Header */}
-        <div className="flex flex-col gap-gutter-md border-b border-border-subtle pb-gutter-lg">
-          <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-mono uppercase text-ink-muted mr-gutter-xs">
-                filter by needs:
-              </span>
-              {NEEDS.map((item) => {
-                const isSelected = need === item.key;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setNeed(item.key)}
-                    className={`px-gutter-md py-gutter-xs rounded-xs font-label text-label-sm uppercase transition-colors duration-state-change cursor-pointer ${
-                      isSelected
-                        ? "bg-primary text-on-primary"
-                        : "bg-surface-pill-light text-ink-primary border border-border-subtle hover:bg-surface-stone"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+      <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div className="border-t border-border-subtle pt-gutter-xl grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-gutter-xl lg:gap-16 items-start">
+          {/* Left Sticky Filter Sidebar */}
+          <aside className="lg:sticky lg:top-20 flex flex-col gap-gutter-lg pb-gutter-lg lg:pb-0 border-b lg:border-b-0 border-border-subtle">
+            <div className="flex items-center justify-between">
+              <h2 className="font-headline text-title-lg text-ink-primary">
+                Filters
+              </h2>
+              {(need !== "all" || region !== "All regions") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNeed("all");
+                    setRegion("All regions");
+                  }}
+                  className="font-label text-label-mono uppercase text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+                >
+                  Clear all
+                </button>
+              )}
             </div>
 
-            <div className="flex items-center gap-gutter-sm">
+            {/* Filter by Needs */}
+            <div className="flex flex-col gap-gutter-sm border-t border-border-subtle pt-gutter-md">
+              <span className="font-label text-label-mono uppercase text-ink-muted">
+                Filter by needs
+              </span>
+              <div className="flex flex-col gap-1.5">
+                {NEEDS.map((item) => {
+                  const isSelected = need === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setNeed(item.key)}
+                      className={`w-full text-left px-gutter-md py-2 rounded-xs font-label text-label-sm uppercase transition-colors duration-state-change cursor-pointer ${
+                        isSelected
+                          ? "bg-primary text-on-primary"
+                          : "bg-surface-pill-light text-ink-primary border border-border-subtle hover:bg-surface-stone"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Filter by Region */}
+            <div className="flex flex-col gap-gutter-sm border-t border-border-subtle pt-gutter-md">
               <label
                 htmlFor="region-filter"
                 className="font-label text-label-mono uppercase text-ink-muted"
               >
-                filter by region:
+                Filter by region
               </label>
               <select
                 id="region-filter"
                 value={region}
                 onChange={(e) => setRegion(e.target.value as RegionFilter)}
-                className="h-9 px-gutter-md rounded-xs border border-border-subtle bg-surface text-body-sm text-ink-primary focus:outline-none focus:border-primary"
+                className="w-full h-9 px-gutter-md rounded-xs border border-border-subtle bg-surface text-body-sm text-ink-primary focus:outline-none focus:border-primary"
               >
                 {REGIONS.map((r) => (
                   <option key={r} value={r}>
@@ -206,32 +228,35 @@ export function LocationsDirectory() {
                 ))}
               </select>
             </div>
-          </div>
+          </aside>
 
-          <span className="font-label text-label-mono uppercase text-ink-muted tabular-nums">
-            showing {visibleLocations.length} of {LOCATIONS.length} locations in Malawi
-          </span>
-        </div>
+          {/* Right Directory Column */}
+          <div className="flex flex-col gap-gutter-lg min-w-0">
+            <div className="flex items-center justify-between border-b border-border-subtle pb-gutter-md">
+              <span className="font-label text-label-mono uppercase text-ink-muted tabular-nums">
+                showing {visibleLocations.length} of {LOCATIONS.length} locations in Malawi
+              </span>
+            </div>
 
-        {/* Locations Grid */}
-        {visibleLocations.length === 0 ? (
-          <div className="p-gutter-xl border border-border-subtle rounded-sm bg-surface-card-light text-center flex flex-col items-center gap-gutter-md">
-            <p className="font-body text-body-md text-ink-muted">
-              No locations match the selected filters.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setNeed("all");
-                setRegion("All regions");
-              }}
-              className="px-gutter-md py-gutter-xs rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            {/* Locations Grid */}
+            {visibleLocations.length === 0 ? (
+              <div className="p-gutter-xl border border-border-subtle rounded-sm bg-surface-card-light text-center flex flex-col items-center gap-gutter-md">
+                <p className="font-body text-body-md text-ink-muted">
+                  No locations match the selected filters.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNeed("all");
+                    setRegion("All regions");
+                  }}
+                  className="px-gutter-md py-gutter-xs rounded-xs bg-primary text-on-primary font-label text-label-sm uppercase cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
             {visibleLocations.map((loc) => (
               <article
                 key={loc.city}
@@ -275,9 +300,11 @@ export function LocationsDirectory() {
                   </a>
                 </footer>
               </article>
-            ))}
+              ))}
+            </div>
+          )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

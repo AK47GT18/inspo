@@ -23,22 +23,25 @@ const MILESTONES: Milestone[] = [
     year: "2008",
     title: "Advanced Charging Technologies is founded.",
     desc: "With a comprehensive suite of smart industrial products and services, ACT integrates data to maximize utility and streamline battery and charger management.",
-    image: "https://motiveone.com/wp-content/uploads/2026/08/Deka-Fast-Charge-2-min.webp",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/09/Motive_About-Us_Timeline_ACT-1.webp",
     alt: "Advanced Charging Technologies industrial facility",
   },
   {
     year: "2020",
     title: "DS Energy Solutions joins Motive Energy Telecommunications.",
     desc: "Motive's acquisition of DS Energy Solutions allows Motive to offer its customers a turnkey power solution with greater depth and knowledge of solar energy storage solutions.",
-    image: "https://motiveone.com/wp-content/uploads/2026/07/solar.webp",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/09/Motive_About-Us_Timeline_DS-Energy-Solutions-1.webp",
     alt: "Solar energy storage installation",
   },
   {
     year: "2024",
     title: "Motive acquires GXC.",
     desc: "This allows Motive to enhance its connectivity solutions and deliver advanced 5G network services to a broad range of industrial customers.",
-    image: "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
-    alt: "GXC Private Wireless headquarters in Austin",
+    image:
+      "https://motiveone.com/wp-content/uploads/2026/09/Motive_About-Us_Timeline_GXC-Private-Wireless-1.webp",
+    alt: "GXC Private Wireless headquarters",
   },
   {
     year: "2025",

@@ -93,7 +93,17 @@ export function MotiveMarkHero({ className = "" }: { className?: string }) {
 const MOTIVE_M_PATH =
   "M454.9 533.6H393.8C386.3 533.6 379.2 530.7 373.9 525.3C368.6 520 365.6 512.9 365.7 505.3V317.4C365.7 312.5 363.7 307.8 360.2 304.4C356.7 300.9 352.1 299 347.2 299H345.4C338.4 299 331.6 301.9 326.8 307.1C303.4 332.2 266.4 372.2 230.6 411C196.7 447.7 164.7 482.3 143.7 504.8C126.6 523.1 102.5 533.6 77.5 533.6H28.2C20.7 533.6 13.6 530.7 8.3 525.3C3 520 0 512.9 0 505.3L0.200001 327.3C0.200001 316.8 4.2 306.8 11.3 299.2L272.6 19.2C284 6.99998 300.1 0 316.8 0H388.1C403.7 0 416.3 12.6 416.3 28.2V237.1C416.3 243.7 420.7 248.4 426.8 248.4H436.3C444.5 248.4 452.4 245 457.9 239C478.3 217.1 520.2 172.8 560.6 130C601.7 86.5 644.3 41.5 665.2 19.1C676.5 6.89998 692.6 0 709.2 0C720.9 0 734.2 0 746.9 0C759 0 770.4 0 779.2 0C794.7 0 807.4 12.7 807.4 28.2V238.5C807.4 243.9 811.8 248.3 817.2 248.3H951.5C967 248.3 979.7 261 979.7 276.6V427.1C979.7 485.8 931.9 533.6 873.2 533.6H784.7C777.2 533.6 770.1 530.7 764.7 525.3C759.4 520 756.4 512.9 756.4 505.3V317.4C756.4 312.5 754.4 307.8 751 304.4C747.5 300.9 742.9 299 738 299C730.9 299 724.1 301.9 719.3 307.1C699.5 328.3 670.4 359.7 639.6 393C605.6 429.7 570.5 467.6 545.8 494.1C522.3 519.2 489.2 533.6 454.8 533.6H454.9Z";
 
-export function MotiveMotionMark({ className = "" }: { className?: string }) {
+export function MotiveMotionMark({
+  className = "",
+  variant = "dark",
+}: {
+  className?: string;
+  variant?: "dark" | "light";
+}) {
+  const isLightBg = variant === "light";
+  const shapeFill = isLightBg ? "#000000" : "#FFFFFF";
+  const shapeOpacity = isLightBg ? 0.04 : 0.06;
+
   return (
     <svg
       aria-hidden="true"
@@ -104,12 +114,14 @@ export function MotiveMotionMark({ className = "" }: { className?: string }) {
       className={`overflow-visible ${className}`}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d={MOTIVE_M_PATH} fill="#FFFFFF" fillOpacity="0.04" />
+      <path d={MOTIVE_M_PATH} fill={shapeFill} fillOpacity={shapeOpacity} />
+      {/* Orange Beam + Glow */}
       <path
         d={MOTIVE_M_PATH}
         pathLength={1000}
-        stroke="#F25C19"
-        strokeWidth="3"
+        stroke="#ff6824"
+        strokeWidth="12"
+        strokeOpacity="0.16"
         strokeLinecap="round"
         className="motive-beam-trail"
         style={{ "--beam-duration": "22s", "--beam-delay": "0s" } as React.CSSProperties}
@@ -117,8 +129,19 @@ export function MotiveMotionMark({ className = "" }: { className?: string }) {
       <path
         d={MOTIVE_M_PATH}
         pathLength={1000}
-        stroke="#0088CC"
-        strokeWidth="3"
+        stroke="#ff6824"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        className="motive-beam-trail"
+        style={{ "--beam-duration": "22s", "--beam-delay": "0s" } as React.CSSProperties}
+      />
+      {/* Blue Beam + Glow */}
+      <path
+        d={MOTIVE_M_PATH}
+        pathLength={1000}
+        stroke="#00a1ff"
+        strokeWidth="12"
+        strokeOpacity="0.16"
         strokeLinecap="round"
         className="motive-beam-trail"
         style={{ "--beam-duration": "26s", "--beam-delay": "-7s" } as React.CSSProperties}
@@ -126,12 +149,23 @@ export function MotiveMotionMark({ className = "" }: { className?: string }) {
       <path
         d={MOTIVE_M_PATH}
         pathLength={1000}
-        stroke="#FFFFFF"
-        strokeWidth="2"
+        stroke="#00a1ff"
+        strokeWidth="2.5"
         strokeLinecap="round"
         className="motive-beam-trail"
-        style={{ "--beam-duration": "19s", "--beam-delay": "-13s" } as React.CSSProperties}
+        style={{ "--beam-duration": "26s", "--beam-delay": "-7s" } as React.CSSProperties}
       />
+      {!isLightBg && (
+        <path
+          d={MOTIVE_M_PATH}
+          pathLength={1000}
+          stroke="#FFFFFF"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="motive-beam-trail"
+          style={{ "--beam-duration": "19s", "--beam-delay": "-13s" } as React.CSSProperties}
+        />
+      )}
     </svg>
   );
 }

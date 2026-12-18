@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "./ContactForm";
+import { MotiveMotionMark } from "../components/MotiveMark";
 
 export const metadata: Metadata = {
   title: "Contact us | Motive",
@@ -59,8 +60,17 @@ export default function ContactPage() {
       </section>
 
       {/* 2. Find the Motive team closest to you (b-location_cta) */}
-      <section className="bg-surface text-ink-primary py-section">
-        <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl reveal-on-scroll">
+      <section className="relative bg-surface text-ink-primary py-24 lg:py-36 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
+          <MotiveMotionMark
+            variant="light"
+            className="w-[82%] max-w-[960px] h-auto"
+          />
+        </div>
+        <div className="relative z-10 max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl reveal-on-scroll">
           <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-ink-primary max-w-2xl text-balance">
             Find the Motive team closest to you.
           </h2>
