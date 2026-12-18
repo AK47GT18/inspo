@@ -15,8 +15,9 @@ const MILESTONES: Milestone[] = [
     year: "2000",
     title: "Bob Istwan becomes owner and CEO of Motive Companies.",
     desc: "Motive brings together operators, engineers, technicians, service teams, and specialists across energy, connectivity, infrastructure, and managed operations.",
-    image: "https://motiveone.com/wp-content/uploads/2026/07/bob-istwan.webp",
-    alt: "Bob Istwan, President and CEO of Motive",
+    image:
+      "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=1200&q=80",
+    alt: "Motive executive leadership",
   },
   {
     year: "2008",
