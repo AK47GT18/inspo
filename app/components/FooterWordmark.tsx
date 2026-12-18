@@ -39,6 +39,7 @@ export function FooterWordmark() {
       if (progress <= 0.001) {
         wordmark.style.transform = "";
         wordmark.style.willChange = "";
+        wordmark.style.color = "";
         document.documentElement.removeAttribute("data-footer-logo-active");
         return;
       }
@@ -53,6 +54,17 @@ export function FooterWordmark() {
       const dx = (i.left - s.left) * eased;
       const dy = (i.top - s.top) * eased;
       const scale = 1 + (i.width / s.width - 1) * eased;
+
+      // Ensure the morphed wordmark transitions to crisp white on the dark footer
+      // even when the top header is in light mode (black text on white background).
+      const slotColor = window.getComputedStyle(slot).color;
+      if (slotColor !== "rgb(255, 255, 255)") {
+        const t = Math.min(1, progress / 0.55);
+        const c = Math.round(10 + (255 - 10) * t);
+        wordmark.style.color = `rgb(${c}, ${c}, ${c})`;
+      } else {
+        wordmark.style.color = "";
+      }
 
       wordmark.style.willChange = "transform";
       wordmark.style.transformOrigin = "top left";
@@ -74,6 +86,7 @@ export function FooterWordmark() {
       if (wordmark) {
         wordmark.style.transform = "";
         wordmark.style.willChange = "";
+        wordmark.style.color = "";
       }
       document.documentElement.removeAttribute("data-footer-logo-active");
     };
