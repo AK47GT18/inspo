@@ -18,12 +18,12 @@ export function SiteFooter() {
           <div className="md:col-span-5 flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-mono uppercase text-ink-muted-dark">
-                Corporate Headquarters
+                Malawi Headquarters
               </span>
               <p className="font-body text-body-sm text-ink-inverse tabular-nums">
-                17260 Newhope St.
+                Plot 42, Area 3, Kamuzu Procession Rd.
                 <br />
-                Fountain Valley, CA 92708
+                Lilongwe, Malawi
               </p>
             </div>
 
@@ -32,10 +32,10 @@ export function SiteFooter() {
                 Phone
               </span>
               <a
-                href="tel:7148882525"
+                href="tel:+2651755250"
                 className="font-body text-body-sm text-ink-inverse hover:underline tabular-nums w-fit"
               >
-                714-888-2525
+                +265 1 755 250
               </a>
             </div>
 
@@ -163,9 +163,14 @@ export function SiteFooter() {
 
         {/* Legal Bar */}
         <div className="border-t border-border-dark pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
-          <p className="font-body text-body-sm text-ink-muted-dark">
-            © 2026 Motive · All rights reserved
-          </p>
+          <div className="flex flex-wrap items-center gap-gutter-md">
+            <p className="font-body text-body-sm text-ink-muted-dark">
+              © 2026 Motive Malawi · All rights reserved
+            </p>
+            <span className="font-label text-label-mono uppercase text-ink-inverse/80">
+              Developed by Arthony Kanjira
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-gutter-lg">
             <Link
               href="/privacy-policy"

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const TOTAL_FRAMES = 331;
-const SAMPLE_STEP = 4; // Preload every 4th frame (~83 frames) for instant smooth scrubbing
+const SAMPLE_STEP = 8; // Preload every 8th frame (~42 frames) lazily when approaching section
 
 const COPY_STAGES = [
   {
@@ -62,12 +62,26 @@ export function HomeSequence() {
   const trackRef = useRef<HTMLElement>(null);
   const [frame, setFrame] = useState(1);
 
-  // Preload sampled frames in background for zero-flicker scroll scrubbing
+  // Preload sampled frames lazily only when the user approaches the sequence section
   useEffect(() => {
-    for (let f = 1; f <= TOTAL_FRAMES; f += SAMPLE_STEP) {
-      const img = new Image();
-      img.src = getFrameUrl(f);
-    }
+    const el = trackRef.current;
+    if (!el) return;
+    let preloaded = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !preloaded) {
+          preloaded = true;
+          observer.disconnect();
+          for (let f = 1; f <= TOTAL_FRAMES; f += SAMPLE_STEP) {
+            const img = new Image();
+            img.src = getFrameUrl(f);
+          }
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {

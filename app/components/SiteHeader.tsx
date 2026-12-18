@@ -165,11 +165,11 @@ export function SiteHeader() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const lastScrollY = useRef(0);
-  const mobileOpen = mobileMenuPath === pathname;
 
   const isLightHeader = openDropdown !== null;
 
@@ -186,6 +186,8 @@ export function SiteHeader() {
   useEffect(() => {
     closeSearch();
     setOpenDropdown(null);
+    setMobileOpen(false);
+    setMobileExpanded(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -292,8 +294,9 @@ export function SiteHeader() {
             </Link>
             <button
               type="button"
-              onClick={() => setMobileMenuPath(mobileOpen ? null : pathname)}
+              onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               className={`md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors duration-state-change cursor-pointer ${
                 isLightHeader
@@ -497,34 +500,80 @@ export function SiteHeader() {
         {/* Mobile Navigation Drawer */}
         {mobileOpen && (
           <nav
+            id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-border-dark bg-surface-dark-elevated px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md text-ink-inverse"
+            className="md:hidden border-t border-border-dark bg-surface-dark px-gutter-lg py-gutter-lg flex flex-col gap-gutter-sm text-ink-inverse max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             {NAV_LINKS.map((link) => {
               const isActive =
                 pathname === link.href || pathname.startsWith(`${link.href}/`);
+              const isExpanded = mobileExpanded === link.label;
+              const subLinks =
+                link.dropdown === "industries"
+                  ? INDUSTRIES_CARDS.map((c) => ({ label: c.title, href: c.href }))
+                  : link.dropdown === "solutions"
+                  ? SOLUTIONS_CARDS.map((c) => ({ label: c.title, href: c.href }))
+                  : link.dropdown === "about"
+                  ? ABOUT_CARDS.map((c) => ({ label: c.title, href: c.href }))
+                  : null;
+
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`font-body text-body-md py-gutter-xs border-b border-border-dark ${
-                    isActive ? "text-ink-inverse font-medium" : "text-ink-muted-dark"
-                  }`}
-                >
-                  {link.label}
-                </Link>
+                <div key={link.href} className="border-b border-border-dark pb-gutter-sm">
+                  <div className="flex items-center justify-between gap-gutter-sm">
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`font-body text-body-md py-gutter-xs flex-1 ${
+                        isActive ? "text-ink-inverse font-medium" : "text-ink-muted-dark"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    {subLinks && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileExpanded(isExpanded ? null : link.label)
+                        }
+                        aria-expanded={isExpanded}
+                        aria-label={`Toggle ${link.label} submenu`}
+                        className="w-8 h-8 inline-flex items-center justify-center rounded-xs border border-border-dark text-ink-muted-dark hover:text-ink-inverse cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                          {isExpanded ? "remove" : "add"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  {subLinks && isExpanded && (
+                    <div className="pl-gutter-md pt-gutter-xs flex flex-col gap-gutter-xs">
+                      {subLinks.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="font-body text-body-sm text-ink-muted-dark hover:text-ink-inverse py-1"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
               );
             })}
             <Link
               href="/locations"
+              onClick={() => setMobileOpen(false)}
               className="font-body text-body-md py-gutter-xs border-b border-border-dark text-ink-muted-dark"
             >
               Locations
             </Link>
             <Link
               href="/contact"
-              className="mt-gutter-sm inline-flex items-center justify-center h-10 px-gutter-md rounded-xs bg-surface text-ink-primary font-label text-label-sm uppercase"
+              onClick={() => setMobileOpen(false)}
+              className="mt-gutter-sm inline-flex items-center justify-center h-11 px-gutter-md rounded-xs bg-surface text-ink-primary font-label text-label-sm uppercase"
             >
               contact us
             </Link>

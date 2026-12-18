@@ -5,14 +5,13 @@ import { useState } from "react";
 type NeedFilter = "all" | "Connectivity" | "Energy" | "Infrastructure";
 type RegionFilter =
   | "All regions"
-  | "Southern California"
-  | "Northern California"
-  | "Pacific Northwest"
-  | "Southwest"
-  | "Texas";
+  | "Central Region"
+  | "Southern Region"
+  | "Northern Region"
+  | "Eastern Region";
 
 interface BranchLocation {
-  state: string;
+  district: string;
   city: string;
   need: Exclude<NeedFilter, "all">;
   region: Exclude<RegionFilter, "All regions">;
@@ -27,113 +26,108 @@ interface BranchLocation {
 
 const LOCATIONS: BranchLocation[] = [
   {
-    state: "CA",
-    city: "Fountain Valley (HQ)",
+    district: "MW · LL",
+    city: "Lilongwe (HQ)",
     need: "Energy",
-    region: "Southern California",
+    region: "Central Region",
     badge: "HQ · Energy",
     dotColor: "bg-motive-orange",
-    address1: "17260 Newhope St.",
-    address2: "Fountain Valley, CA 92708",
-    phone: "(714) 888-2525",
-    image:
-      "https://motiveone.com/wp-content/uploads/2026/08/Fountain-Valley-CA-2.webp",
-    alt: "Fountain Valley, California",
+    address1: "Plot 42, Area 3, Kamuzu Procession Rd.",
+    address2: "Lilongwe, Malawi",
+    phone: "+265 1 755 250",
+    image: "https://motiveone.com/wp-content/uploads/2026/08/Fountain-Valley-CA-2.webp",
+    alt: "Lilongwe Headquarters, Malawi",
   },
   {
-    state: "NV",
-    city: "Sparks (Reno)",
-    need: "Energy",
-    region: "Northern California",
-    badge: "Energy",
-    dotColor: "bg-motive-orange",
-    address1: "10 Greg Street, Ste 114",
-    address2: "Sparks, NV 89431",
-    phone: "(775) 528-2289",
-    image: "https://motiveone.com/wp-content/uploads/2026/07/goals-2.webp",
-    alt: "Sparks (Reno), Nevada",
-  },
-  {
-    state: "TX",
-    city: "Austin",
+    district: "MW · BT",
+    city: "Blantyre",
     need: "Connectivity",
-    region: "Texas",
+    region: "Southern Region",
     badge: "Connectivity",
     dotColor: "bg-motive-blue",
-    address1: "10000 Metric Blvd. Suite 200",
-    address2: "Austin, TX 78758",
-    phone: "(512) 842-9515",
-    image:
-      "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
-    alt: "Austin, Texas",
+    address1: "Ginnery Corner, Masauko Chipembere Hwy",
+    address2: "Blantyre, Malawi",
+    phone: "+265 1 871 420",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
+    alt: "Blantyre Commercial Hub, Malawi",
   },
   {
-    state: "TX",
-    city: "Houston",
-    need: "Energy",
-    region: "Texas",
-    badge: "Energy",
-    dotColor: "bg-motive-orange",
-    address1: "1120 Bammel Road",
-    address2: "Houston, TX 77073",
-    phone: "(713) 868-2777",
-    image:
-      "https://motiveone.com/wp-content/uploads/2026/09/Motive-Energy-Sustainable-Solutions-BESS-Main.webp",
-    alt: "Houston, Texas",
-  },
-  {
-    state: "AZ",
-    city: "Mesa",
-    need: "Energy",
-    region: "Southwest",
-    badge: "Energy",
-    dotColor: "bg-motive-orange",
-    address1: "1104 S Mesa Dr",
-    address2: "Mesa, AZ 85210",
-    phone: "(480) 844-3809",
-    image: "https://motiveone.com/wp-content/uploads/2026/07/solar.webp",
-    alt: "Mesa, Arizona",
-  },
-  {
-    state: "TX",
-    city: "El Paso",
+    district: "MW · MZ",
+    city: "Mzuzu",
     need: "Infrastructure",
-    region: "Texas",
+    region: "Northern Region",
     badge: "Infrastructure",
     dotColor: "bg-primary",
-    address1: "11540 Pellicano Dr. Suite A",
-    address2: "El Paso, TX 79936",
-    phone: "(915) 845-9811",
+    address1: "Orton Chirwa Ave, Plot 18",
+    address2: "Mzuzu, Malawi",
+    phone: "+265 1 310 845",
     image: "https://motiveone.com/wp-content/uploads/2026/07/infra-thumb.webp",
-    alt: "El Paso, Texas",
+    alt: "Mzuzu Northern Hub, Malawi",
   },
   {
-    state: "CA",
-    city: "San Diego",
+    district: "MW · ZA",
+    city: "Zomba",
     need: "Energy",
-    region: "Southern California",
+    region: "Eastern Region",
     badge: "Energy",
     dotColor: "bg-motive-orange",
-    address1: "12310 World Trade Dr. Suite 111",
-    address2: "San Diego, CA 92128",
-    phone: "(714) 888-2525",
-    image:
-      "https://motiveone.com/wp-content/uploads/2026/07/Motive_EVSE-Levels-2-3.webp",
-    alt: "San Diego, California",
+    address1: "Mulunguzi Rd, Suite 4",
+    address2: "Zomba, Malawi",
+    phone: "+265 1 524 610",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/solar.webp",
+    alt: "Zomba Solar & Energy Center, Malawi",
   },
   {
-    state: "WA",
-    city: "Auburn",
+    district: "MW · SA",
+    city: "Salima",
+    need: "Energy",
+    region: "Central Region",
+    badge: "Energy",
+    dotColor: "bg-motive-orange",
+    address1: "Senga Bay Rd, Solar Park 2",
+    address2: "Salima, Malawi",
+    phone: "+265 1 262 390",
+    image: "https://motiveone.com/wp-content/uploads/2026/09/Motive-Energy-Sustainable-Solutions-BESS-Main.webp",
+    alt: "Salima Solar & BESS Facility, Malawi",
+  },
+  {
+    district: "MW · MH",
+    city: "Mangochi",
+    need: "Connectivity",
+    region: "Eastern Region",
+    badge: "Connectivity",
+    dotColor: "bg-motive-blue",
+    address1: "Lake Shore Rd, Junction 3",
+    address2: "Mangochi, Malawi",
+    phone: "+265 1 594 118",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/goals-2.webp",
+    alt: "Mangochi Telemetry & Wireless Hub, Malawi",
+  },
+  {
+    district: "MW · KA",
+    city: "Karonga",
     need: "Infrastructure",
-    region: "Pacific Northwest",
+    region: "Northern Region",
     badge: "Infrastructure",
     dotColor: "bg-primary",
-    address1: "1604 15th St SW Ste. #102",
-    address2: "Auburn, WA 98001",
-    phone: "(253) 555-0148",
-    image:
-      "https://motiveone.com/wp-content/uploads/2026/09/Coverage-50-States-1-300x184-01.webp",
-    alt: "Auburn, Washington",
+    address1: "M1 Northern Corridor, Plot 9",
+    address2: "Karonga, Malawi",
+    phone: "+265 1 362 504",
+    image: "https://motiveone.com/wp-content/uploads/2026/09/Coverage-50-States-1-300x184-01.webp",
+    alt: "Karonga Northern Corridor, Malawi",
+  },
+  {
+    district: "MW · KU",
+    city: "Kasungu",
+    need: "Energy",
+    region: "Central Region",
+    badge: "Energy",
+    dotColor: "bg-motive-orange",
+    address1: "Agri-Tech Industrial Estate",
+    address2: "Kasungu, Malawi",
+    phone: "+265 1 253 770",
+    image: "https://motiveone.com/wp-content/uploads/2026/07/Motive_EVSE-Levels-2-3.webp",
+    alt: "Kasungu Agricultural Microgrid, Malawi",
   },
 ];
 
@@ -146,11 +140,10 @@ const NEEDS: { key: NeedFilter; label: string }[] = [
 
 const REGIONS: RegionFilter[] = [
   "All regions",
-  "Northern California",
-  "Pacific Northwest",
-  "Southern California",
-  "Southwest",
-  "Texas",
+  "Central Region",
+  "Southern Region",
+  "Northern Region",
+  "Eastern Region",
 ];
 
 export function LocationsDirectory() {
@@ -216,7 +209,7 @@ export function LocationsDirectory() {
           </div>
 
           <span className="font-label text-label-mono uppercase text-ink-muted tabular-nums">
-            showing {visibleLocations.length} of {LOCATIONS.length} locations
+            showing {visibleLocations.length} of {LOCATIONS.length} locations in Malawi
           </span>
         </div>
 
@@ -261,7 +254,7 @@ export function LocationsDirectory() {
                   </div>
                   <div className="p-gutter-md flex flex-col gap-gutter-xs">
                     <span className="font-label text-label-mono uppercase text-ink-muted">
-                      {loc.state}
+                      {loc.district}
                     </span>
                     <h2 className="font-headline text-title-lg text-ink-primary">
                       {loc.city}
@@ -275,7 +268,7 @@ export function LocationsDirectory() {
                 </div>
                 <footer className="px-gutter-md pb-gutter-md pt-gutter-xs">
                   <a
-                    href={`tel:${loc.phone.replace(/\D/g, "")}`}
+                    href={`tel:${loc.phone.replace(/\s+/g, "")}`}
                     className="font-label text-label-sm text-ink-primary hover:underline tabular-nums"
                   >
                     {loc.phone}

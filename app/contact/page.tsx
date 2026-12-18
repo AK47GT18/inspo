@@ -30,12 +30,12 @@ export default function ContactPage() {
             <div className="border-t border-border-dark pt-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-mono uppercase text-ink-muted-dark">
-                  Corporate Headquarters
+                  Malawi Headquarters
                 </span>
                 <p className="font-body text-body-sm text-ink-inverse tabular-nums">
-                  17260 Newhope St.
+                  Plot 42, Area 3, Kamuzu Procession Rd.
                   <br />
-                  Fountain Valley, CA 92708
+                  Lilongwe, Malawi
                 </p>
               </div>
               <div className="flex flex-col gap-gutter-xs">
@@ -43,10 +43,10 @@ export default function ContactPage() {
                   Phone
                 </span>
                 <a
-                  href="tel:7148882525"
+                  href="tel:+2651755250"
                   className="font-body text-body-sm text-ink-inverse hover:underline tabular-nums w-fit"
                 >
-                  714-888-2525
+                  +265 1 755 250
                 </a>
               </div>
             </div>

@@ -42,7 +42,7 @@ export default function ResourcesPage() {
                   </span>
                 </div>
                 <h2 className="font-headline text-headline-md text-ink-primary text-balance">
-                  How GXC&apos;s Private 5G Network Ensured Complete Coverage Across 450 Acres of Kraemer&apos;s Nursery
+                  How GXC&apos;s Private 5G Network Delivered Full Coverage Across Salima &amp; Lilongwe Agro-Processing Estates
                 </h2>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">

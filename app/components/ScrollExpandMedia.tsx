@@ -49,8 +49,8 @@ export function ScrollExpandMedia({
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) {
-      maxProgressRef.current = 1;
-      setProgress(1);
+      maxProgressRef.current = 0.5;
+      setProgress(0.5);
       return;
     }
 
@@ -62,8 +62,17 @@ export function ScrollExpandMedia({
       const rect = el.getBoundingClientRect();
       const scrollable = el.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
+
+      // Reset when scrolled back above the section so it replays cleanly on next scroll down
+      if (rect.top > window.innerHeight * 0.45) {
+        if (maxProgressRef.current !== 0) {
+          maxProgressRef.current = 0;
+          setProgress(0);
+        }
+        return;
+      }
+
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
-      // Only advance forward when scrolling down; never reverse on scroll up
       if (raw > maxProgressRef.current) {
         maxProgressRef.current = raw;
         setProgress(raw);
@@ -97,6 +106,7 @@ export function ScrollExpandMedia({
       : 1;
   const frameScale = 0.18 + expandProgress * 0.82;
   const borderRadius = Math.round((1 - expandProgress) * 32);
+  const bracketOpacity = 1 - expandProgress;
 
   const total = items.length;
   const activeIdx = Math.min(total - 1, Math.floor(progress * total));
@@ -113,26 +123,48 @@ export function ScrollExpandMedia({
             willChange: "transform",
           }}
         >
-          {/* Soft Rounded Camera Focus Corner Brackets */}
+          {/* Outer Camera Focus Corner Brackets (all 4 corners) */}
           <span
             aria-hidden="true"
-            className="absolute -top-3 -left-3 z-20 w-8 h-8 border-t-2 border-l-2 border-ink-primary rounded-tl-3xl transition-opacity duration-300"
-            style={{ opacity: 1 - expandProgress }}
+            className="absolute -top-4 -left-4 z-20 w-10 h-10 border-t-[3px] border-l-[3px] border-ink-primary rounded-tl-3xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
           />
           <span
             aria-hidden="true"
-            className="absolute -top-3 -right-3 z-20 w-8 h-8 border-t-2 border-r-2 border-ink-primary rounded-tr-3xl transition-opacity duration-300"
-            style={{ opacity: 1 - expandProgress }}
+            className="absolute -top-4 -right-4 z-20 w-10 h-10 border-t-[3px] border-r-[3px] border-ink-primary rounded-tr-3xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
           />
           <span
             aria-hidden="true"
-            className="absolute -bottom-3 -left-3 z-20 w-8 h-8 border-b-2 border-l-2 border-ink-primary rounded-bl-3xl transition-opacity duration-300"
-            style={{ opacity: 1 - expandProgress }}
+            className="absolute -bottom-4 -left-4 z-20 w-10 h-10 border-b-[3px] border-l-[3px] border-ink-primary rounded-bl-3xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
           />
           <span
             aria-hidden="true"
-            className="absolute -bottom-3 -right-3 z-20 w-8 h-8 border-b-2 border-r-2 border-ink-primary rounded-br-3xl transition-opacity duration-300"
-            style={{ opacity: 1 - expandProgress }}
+            className="absolute -bottom-4 -right-4 z-20 w-10 h-10 border-b-[3px] border-r-[3px] border-ink-primary rounded-br-3xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
+          />
+
+          {/* Inner Opposite-Corner Focus Brackets */}
+          <span
+            aria-hidden="true"
+            className="absolute top-3 left-3 z-20 w-6 h-6 border-t-2 border-l-2 border-ink-inverse/85 rounded-tl-2xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute top-3 right-3 z-20 w-6 h-6 border-t-2 border-r-2 border-ink-inverse/85 rounded-tr-2xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 left-3 z-20 w-6 h-6 border-b-2 border-l-2 border-ink-inverse/85 rounded-bl-2xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 z-20 w-6 h-6 border-b-2 border-r-2 border-ink-inverse/85 rounded-br-2xl transition-opacity duration-300"
+            style={{ opacity: bracketOpacity }}
           />
 
           {/* Full-Section Y-Axis Zooming & Transitioning Images */}

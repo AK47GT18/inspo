@@ -11,46 +11,46 @@ export const metadata: Metadata = {
 
 const FEATURED_LOCATIONS = [
   {
-    state: "NV",
-    city: "Sparks (Reno)",
+    state: "MW · LL",
+    city: "Lilongwe (HQ)",
     division: "Energy",
     dotColor: "bg-motive-orange",
-    address1: "10 Greg Street, Ste 114",
-    address2: "Sparks, NV 89431",
-    phone: "(775) 528-2289",
+    address1: "Plot 42, Area 3, Kamuzu Procession Rd.",
+    address2: "Lilongwe, Malawi",
+    phone: "+265 1 755 250",
     image:
       "https://motiveone.com/wp-content/uploads/2026/08/Fountain-Valley-CA-2.webp",
   },
   {
-    state: "TX",
-    city: "Austin",
+    state: "MW · BT",
+    city: "Blantyre",
     division: "Connectivity",
     dotColor: "bg-motive-blue",
-    address1: "10000 Metric Blvd. Suite 200",
-    address2: "Austin, TX 78758",
-    phone: "(512) 842-9515",
+    address1: "Ginnery Corner, Masauko Chipembere Hwy",
+    address2: "Blantyre, Malawi",
+    phone: "+265 1 871 420",
     image:
       "https://motiveone.com/wp-content/uploads/2026/07/connectivity-thumb.webp",
   },
   {
-    state: "TX",
-    city: "Houston",
-    division: "Energy",
-    dotColor: "bg-motive-orange",
-    address1: "1120 Bammel Road",
-    address2: "Houston, TX 77073",
-    phone: "(713) 868-2777",
+    state: "MW · MZ",
+    city: "Mzuzu",
+    division: "Infrastructure",
+    dotColor: "bg-primary",
+    address1: "Orton Chirwa Ave, Plot 18",
+    address2: "Mzuzu, Malawi",
+    phone: "+265 1 310 845",
     image:
-      "https://motiveone.com/wp-content/uploads/2026/09/Motive-Energy-Sustainable-Solutions-BESS-Main.webp",
+      "https://motiveone.com/wp-content/uploads/2026/07/infra-thumb.webp",
   },
   {
-    state: "AZ",
-    city: "Mesa",
+    state: "MW · SA",
+    city: "Salima",
     division: "Energy",
     dotColor: "bg-motive-orange",
-    address1: "1104 S Mesa Dr",
-    address2: "Mesa, AZ 85210",
-    phone: "(480) 844-3809",
+    address1: "Senga Bay Rd, Solar Park 2",
+    address2: "Salima, Malawi",
+    phone: "+265 1 262 390",
     image:
       "https://motiveone.com/wp-content/uploads/2026/07/solar.webp",
   },
@@ -384,7 +384,7 @@ export default function AboutUsPage() {
       <section className="bg-surface text-ink-primary py-section border-b border-border-subtle">
         <div className="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl reveal-on-scroll">
           <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-ink-primary max-w-xl text-balance">
-            Serving customers across the country.
+            Serving customers across Malawi.
           </h2>
 
           <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border-subtle pb-gutter-md">

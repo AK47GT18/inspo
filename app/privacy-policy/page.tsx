@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
             Information submitted through consultation or contact forms is used solely to respond to your operational, energy, connectivity, or infrastructure inquiries. We do not sell personal data to third parties.
           </p>
           <p className="font-body text-body-md text-ink-muted">
-            For questions regarding our privacy practices or terms of service, contact Corporate Headquarters at 17260 Newhope St., Fountain Valley, CA 92708 or call 714-888-2525.
+            For questions regarding our privacy practices or terms of service, contact Malawi Headquarters at Plot 42, Area 3, Kamuzu Procession Rd., Lilongwe, Malawi or call +265 1 755 250.
           </p>
         </div>
       </section>

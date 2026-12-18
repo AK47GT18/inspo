@@ -58,6 +58,7 @@ export function HomeHero() {
           muted
           loop
           playsInline
+          preload="metadata"
           poster={current.poster}
           className="w-full h-full object-cover opacity-75 transition-opacity duration-surface-enter"
         >
